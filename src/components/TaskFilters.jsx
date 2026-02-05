@@ -6,6 +6,12 @@ function TaskFilters() {
   const { filterStatus, setFilterStatus, setSearchQuery, filterDate, setFilterDate, filterPriority, setFilterPriority } = useTasks();
   const [rawSearch, setRawSearch] = useState("");
   const debouncedSearch = useDebounce(rawSearch, 300);
+  const priorities = {
+    LOW: "LOW",
+    NORMAL: "NORMAL",
+    HIGH: "HIGH"
+  };
+  const prioarry = Object.entries(priorities)
 
   useEffect(() => {
     setSearchQuery(debouncedSearch);
@@ -37,10 +43,18 @@ function TaskFilters() {
           value={filterDate || ""}
           onChange={e => setFilterDate(e.target.value || null)}
         />
-        <input type="text"
-        value={filterPriority || ""}
-        onChange={e => setFilterPriority(e.target.value )}
-         />
+        <select
+          value={filterPriority || ""}
+          onChange={(e) => setFilterPriority(e.target.value)}
+        >
+          <option value="">Select Priority</option>
+
+          {prioarry.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
       </div>
       <input
         type="text"

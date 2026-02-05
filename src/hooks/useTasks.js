@@ -26,7 +26,7 @@ export function useTasks() {
     }
 
     if(filterPriority){
-      if(filterPriority=="HIGH"||filterPriority=="LOW"||filterPriority=="NORMAL"||filterPriority=="low"||filterPriority=="high"||filterPriority=="normal"){
+      if(filterPriority=="HIGH"||filterPriority=="LOW"||filterPriority=="NORMAL"){
         result = result.filter((t)=>t.priority.toLowerCase() === filterPriority.toLowerCase())
       }
     }
